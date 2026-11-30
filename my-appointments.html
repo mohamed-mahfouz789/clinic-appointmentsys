@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments | ClinicBook</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+  
+ <nav class="nav">
+        <a href="dashboard.html" class="brand">MediCare<b>Clinic</b></a>
+        <ul>
+            <li><a href="dashboard.html" class="link">Find a doctor</a></li>
+            <li><a href="doctor-profile.html" class="link">Doctor profile</a></li>
+            <li><a href="my-appointments.html" class="link active">My appointments</a></li>
+            <li><a href="index.html" class="link" style="color: #ff6b6b;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <h1>My appointments</h1>
+
+        <div class="tabs" id="tabs"></div>
+
+        
+        <div id="list"></div>
+
+
+     
+        <dialog id="dCancel">
+            <h2>Cancel this appointment?</h2>
+            <p class="muted" id="cInfo"></p>
+            <div id="cErr" class="msg err hidden"></div>
+
+            <div class="row">
+                <button class="btn ghost" data-close>Keep it</button>
+                <button class="btn danger" id="cYes">Cancel appointment</button>
+            </div>
+        </dialog>
+
+
+   
+        <dialog id="dRes">
+            <h2>Reschedule</h2>
+            <p class="muted" id="rInfo"></p>
+
+            <label style="margin-top: 14px;">New date</label>
+            <div class="chips" id="rDates"></div>
+
+            <label>New time</label>
+            <div class="slots" id="rSlots"></div>
+
+            <div id="rErr" class="msg err hidden"></div>
+
+            <div class="row">
+                <button class="btn ghost" data-close>Close</button>
+                <button class="btn" id="rYes">Save new time</button>
+            </div>
+        </dialog>
+
+
+       
+    </main>
+
+    <script src="app.js"></script>
+    <script src="my-appointments.js"></script>
+
+</body>
+
+</html>

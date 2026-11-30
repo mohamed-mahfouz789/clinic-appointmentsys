@@ -1,0 +1,71 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediCare Clinic | Patient Dashboard & Doctors</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">MediCare Clinic</div>
+      <div class="nav-links">
+        <a href="dashboard.html" class="active">Dashboard & Search</a>
+        <a href="my-appointments.html">My Appointments</a>
+        <a href="index.html" style="color: #e8eef2">Logout</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="welcome-banner">
+        <div>
+          <h2 id="welcomeUser">Welcome back, Patient!</h2>
+          <p>
+            Find the right specialist and book your clinic visit in seconds.
+          </p>
+        </div>
+        <a href="my-appointments.html" class="btn btn-primary">
+          View My Appointments
+        </a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Upcoming Appointments</h3>
+          <div class="number" id="upcomingCount">1</div>
+        </div>
+        <div class="stat-card" style="border-left-color: #10b981">
+          <h3>Completed Visits</h3>
+          <div class="number">5</div>
+        </div>
+        <div class="stat-card" style="border-left-color: #f59e0b">
+          <h3>Available Specialists</h3>
+          <div class="number" id="doctorCount">6</div>
+        </div>
+      </div>
+
+      <div class="search-section">
+        <h2>Find a Doctor</h2>
+        <div class="filter-bar">
+          <input
+            type="text"
+            id="searchInput"
+            class="form-control"
+            placeholder="Search doctor by name (e.g., Dr. Sarah)..."
+          />
+          <select id="specialtyFilter" class="form-control">
+            <option value="all">All Specialties</option>
+            <option value="Dentistry">Dentistry</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Dermatology">Dermatology</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="Orthopedics">Orthopedics</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="doctors-grid" id="doctorsGrid"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

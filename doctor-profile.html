@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Profile & Booking | ClinicBook</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+   <nav class="nav">
+        <a href="dashboard.html" class="brand">MediCare<b>Clinic</b></a>
+        <ul>
+            <li><a href="dashboard.html" class="link">Find a doctor</a></li>
+            <li><a href="doctor-profile.html" class="link active">Doctor profile</a></li>
+            <li><a href="my-appointments.html" class="link">My appointments</a></li>
+            <li><a href="index.html" class="link" style="color: #ff6b6b;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="grid">
+
+           
+            <section class="card profile" aria-label="Doctor profile">
+
+                <div class="avatar" id="av"></div>
+                <h1 id="name"></h1>
+                <p class="muted" id="spec"></p>
+
+                <p style="margin-top: 14px;">
+                    <span class="stars" id="stars"></span>
+                    <span class="muted" id="rev"></span>
+                </p>
+
+                <p style="margin-top: 18px;" id="bio"></p>
+
+                <dl class="meta">
+                    <dt>Working hours</dt>
+                    <dd id="hours"></dd>
+
+                    <dt>Area</dt>
+                    <dd id="area"></dd>
+
+                    <dt>Consultation fee</dt>
+                    <dd id="fee"></dd>
+                </dl>
+
+                <p style="margin-top: 20px;">
+                    <label for="docSel">Switch doctor</label>
+                    <select id="docSel"></select>
+                </p>
+
+            </section>
+
+            <section class="card" aria-label="Book appointment">
+
+           
+                <div id="form">
+                    <h2>Book an appointment</h2>
+
+                    <label>Choose a date</label>
+                    <div class="chips" id="dates"></div>
+
+                    <label>Available time slots</label>
+                    <div class="slots" id="slots"></div>
+
+                    <label for="reason">Reason for visit</label>
+                    <textarea id="reason" rows="3" placeholder="Describe your symptoms briefly"></textarea>
+
+                    <div class="check">
+                        <input type="checkbox" id="urgent">
+                        <label for="urgent">Urgent visit (adds evening emergency slots)</label>
+                    </div>
+
+                    <button class="btn" id="confirm">Confirm booking</button>
+
+                    <div id="err" class="msg err hidden" role="alert"></div>
+                </div>
+
+           
+                <div id="done" class="hidden">
+                    <h2>Booking confirmed</h2>
+                    <div class="msg ok" id="sum"></div>
+
+                    <p class="muted" style="margin-top: 14px;">
+                        A confirmation notification was sent to you and to the doctor.
+                    </p>
+
+                    <div class="row" style="justify-content: flex-start;">
+                        <a href="my-appointments.html" class="btn">View my appointments</a>
+                        <button class="btn ghost" onclick="location.reload()">Book another</button>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="doctor-profile.js"></script>
+
+</body>
+
+</html>

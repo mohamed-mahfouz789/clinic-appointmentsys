@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Clinic | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 850px) {
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+    .panel-box {
+      background: var(--white);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 14px;
+    }
+    th {
+      background: #000412;
+      color: #2BF08A;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    .btn-danger:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">MediCare Clinic <span style="font-size: 13px; color: #E8EEF2; font-weight: 400;">| Admin Panel</span></div>
+    <div class="nav-links">
+      <a href="admin-dashboard.html" class="active">System Management</a>
+      <a href="dashboard.html">Patient View</a>
+      <a href="index.html" style="color: #ff6b6b;">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="welcome-banner">
+      <div>
+        <h2>System Administrator Dashboard</h2>
+        <p>Manage clinic doctors, specialties, and monitor all patient bookings.</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Doctors</h3>
+        <div class="number" id="adminDocCount">4</div>
+      </div>
+      <div class="stat-card">
+        <h3>Total Appointments</h3>
+        <div class="number" id="adminApptCount">3</div>
+      </div>
+      <div class="stat-card">
+        <h3>Registered Patients</h3>
+        <div class="number">48</div>
+      </div>
+    </div>
+
+    <!-- Manage Doctors Section -->
+    <div class="admin-grid">
+      <!-- Add New Doctor Form -->
+      <div class="panel-box">
+        <h3 style="margin-bottom: 16px; color: #000412;">+ Add New Doctor</h3>
+        <form id="addDoctorForm">
+          <div class="form-group">
+            <label>Doctor Name</label>
+            <input type="text" id="newDocName" class="form-control" placeholder="Dr. Hany Kamal" required />
+          </div>
+          <div class="form-group">
+            <label>Specialty</label>
+            <select id="newDocSpec" class="form-control">
+              <option value="Dentistry">Dentistry</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Dermatology">Dermatology</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Orthopedics">Orthopedics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Consultation Fee (EGP)</label>
+            <input type="number" id="newDocFee" class="form-control" placeholder="350" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Add Doctor</button>
+        </form>
+      </div>
+
+      <!-- Doctors Table -->
+      <div class="panel-box" style="overflow-x: auto;">
+        <h3 style="margin-bottom: 8px; color: #000412;">Clinic Doctors Directory</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Doctor Name</th>
+              <th>Specialty</th>
+              <th>Fee</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminDoctorsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- All Clinic Appointments Table -->
+    <div class="panel-box" style="overflow-x: auto;">
+      <h3 style="margin-bottom: 8px; color: #000412;">All System Appointments</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="adminApptsTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let adminDoctors = [
+      { id: 1, name: "Dr. Sarah Mahmoud", specialty: "Dentistry", fee: 300 },
+      { id: 2, name: "Dr. Omar Khaled", specialty: "Cardiology", fee: 450 },
+      { id: 3, name: "Dr. Nadia Youssef", specialty: "Dermatology", fee: 350 },
+      { id: 4, name: "Dr. Tarek Mansour", specialty: "Pediatrics", fee: 250 }
+    ];
+
+    let adminAppointments = [
+      { id: 101, patient: "Ahmed Hassan", doctor: "Dr. Sarah Mahmoud", slot: "Sat, 28 Nov - 04:00 PM", status: "Scheduled" },
+      { id: 102, patient: "Salma Mohamed", doctor: "Dr. Omar Khaled", slot: "Tue, 1 Dec - 11:30 AM", status: "Scheduled" },
+      { id: 103, patient: "Karim Adel", doctor: "Dr. Nadia Youssef", slot: "Mon, 16 Nov - 01:00 PM", status: "Completed" }
+    ];
+
+    function renderAdminTables() {
+      document.getElementById("adminDocCount").textContent = adminDoctors.length;
+      document.getElementById("adminApptCount").textContent = adminAppointments.length;
+
+      // Render Doctors
+      const docTable = document.getElementById("adminDoctorsTable");
+      docTable.innerHTML = adminDoctors.map(d => `
+        <tr>
+          <td><strong>${d.name}</strong></td>
+          <td><span class="badge">${d.specialty}</span></td>
+          <td>${d.fee} EGP</td>
+          <td><button class="btn btn-danger" onclick="removeDoctor(${d.id})">Remove</button></td>
+        </tr>
+      `).join("");
+
+      // Render Appointments
+      const apptTable = document.getElementById("adminApptsTable");
+      apptTable.innerHTML = adminAppointments.map(a => `
+        <tr>
+          <td>${a.patient}</td>
+          <td>${a.doctor}</td>
+          <td>${a.slot}</td>
+          <td><strong>${a.status}</strong></td>
+          <td>
+            ${a.status === "Scheduled" 
+              ? `<button class="btn btn-danger" onclick="cancelAdminAppt(${a.id})">Cancel</button>` 
+              : `<span style="color:#64748b;">—</span>`}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // Add Doctor
+    document.getElementById("addDoctorForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newDocName").value.trim();
+      const specialty = document.getElementById("newDocSpec").value;
+      const fee = document.getElementById("newDocFee").value;
+
+      adminDoctors.push({ id: Date.now(), name, specialty, fee });
+      e.target.reset();
+      renderAdminTables();
+    };
+
+    // Remove Doctor
+    function removeDoctor(id) {
+      adminDoctors = adminDoctors.filter(d => d.id !== id);
+      renderAdminTables();
+    }
+
+    // Cancel Appointment
+    function cancelAdminAppt(id) {
+      const appt = adminAppointments.find(a => a.id === id);
+      if (appt) appt.status = "Cancelled";
+      renderAdminTables();
+    }
+
+    renderAdminTables();
+  </script>
+</body>
+</html>
